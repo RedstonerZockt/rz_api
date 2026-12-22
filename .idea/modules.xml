@@ -3,10 +3,13 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/common/rz_api.common.main.iml" filepath="$PROJECT_DIR$/.idea/modules/common/rz_api.common.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.iml" filepath="$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.main.iml" filepath="$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.test.iml" filepath="$PROJECT_DIR$/.idea/modules/fabric/rz_api.fabric.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.iml" filepath="$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.main.iml" filepath="$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.test.iml" filepath="$PROJECT_DIR$/.idea/modules/forge/rz_api.forge.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/neoforge/rz_api.neoforge.iml" filepath="$PROJECT_DIR$/.idea/modules/neoforge/rz_api.neoforge.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/neoforge/rz_api.neoforge.main.iml" filepath="$PROJECT_DIR$/.idea/modules/neoforge/rz_api.neoforge.main.iml" />
     </modules>
   </component>
