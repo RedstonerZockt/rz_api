@@ -1,7 +1,6 @@
 package de.redstoner_zockt.rz_api.common.register;
 
 import com.mojang.serialization.Codec;
-import de.redstoner_zockt.rz_api.common.mod_context.IClientModContext;
 import de.redstoner_zockt.rz_api.common.mod_context.IModContext;
 import de.redstoner_zockt.rz_api.common.util.SupplierUtils;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -9,6 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -48,6 +49,7 @@ public class Register<T> {
         return entry;
     }
 
+    @SuppressWarnings("unchecked")
     public void register(IModContext modContext) {
         List<Entry<T>> newEntries = entries.stream().map(entry -> (Entry<T>) entry).toList();
         modContext.register(newEntries, registry);
@@ -80,8 +82,6 @@ public class Register<T> {
     public static SoundEvents createSoundEvents(String modId) {
         return new SoundEvents(modId);
     }
-
-
 
     public static class Items extends Register<Item> {
         private Items(String modId) {
@@ -162,32 +162,53 @@ public class Register<T> {
     }
 
     public static class Entities extends Register<EntityType<?>> {
+        private Map<ResourceLocation, EntityRegisterContext<? extends Entity>> contextMap;
 
         private Entities(String modId) {
             super(modId, Registries.ENTITY_TYPE);
         }
 
         public <T extends Entity> IdentifiableSupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory, MobCategory category,
-                                                                               UnaryOperator<EntityType.Builder<T>> builder) {
+                                                                               UnaryOperator<EntityType.Builder<T>> builder, EntityRegisterContext<T> context) {
             Supplier<EntityType<T>> entityType = () -> builder.apply(EntityType.Builder.of(factory, category)).build(id);
+            contextMap.put(ResourceLocation.fromNamespaceAndPath(modId, id), context);
             return register(id, entityType);
         }
 
-        public <T extends Entity> IdentifiableSupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory, MobCategory category) {
-            return register(id, factory, category, UnaryOperator.identity());
+        public <T extends Entity> IdentifiableSupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory, MobCategory category, EntityRegisterContext<T> context) {
+            return register(id, factory, category, UnaryOperator.identity(), context);
         }
 
-        public <T extends LivingEntity> void registerAttributes(IModContext modContext, Supplier<EntityType<T>> type, Supplier<AttributeSupplier.Builder> attributes) {
+        public <T extends LivingEntity> void registerAttributes(IModContext modContext, Supplier<? extends EntityType<T>> type, Supplier<AttributeSupplier.Builder> attributes) {
             modContext.registerAttributes(type, attributes);
         }
 
-        public <T extends LivingEntity> void registerEntityRenderer(IClientModContext clientModContext, Supplier<EntityType<T>> type, EntityRendererProvider<T> renderer) {
+        public <T extends LivingEntity> void registerEntityRenderer(IModContext clientModContext, Supplier<? extends EntityType<T>> type, EntityRendererProvider<T> renderer) {
             clientModContext.registerEntityRenderer(type, renderer);
         }
 
         @Override
         public void register(IModContext modContext) {
             super.register(modContext);
+            for (Entry<? extends EntityType<?>> entry : entries) {
+                ResourceLocation id = entry.id();
+                EntityRegisterContext<? extends Entity> context = contextMap.get(id);
+                registerWithContextAbstract(modContext, entry, context);
+            }
+        }
+
+        @SuppressWarnings("unchecked")
+        private <T extends LivingEntity> void registerWithContextAbstract(IModContext modContext, Entry<? extends EntityType<?>> entry, EntityRegisterContext<? extends Entity> context) {
+            registerWithContext(modContext, (Entry<EntityType<T>>) entry, (EntityRegisterContext<T>) context);
+        }
+
+        private <T extends LivingEntity> void registerWithContext(IModContext modContext, Entry<EntityType<T>> entry, EntityRegisterContext<T> context) {
+            if (context.getAttributeSupplierBuilder() != null) {
+                registerAttributes(modContext, entry, context::getAttributeSupplierBuilder);
+            }
+            if (context.getRendererProvider() != null) {
+                registerEntityRenderer(modContext, entry, context.getRendererProvider());
+            }
         }
     }
 
