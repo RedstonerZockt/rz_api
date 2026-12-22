@@ -1,6 +1,0 @@
-/give Dev rz_api:test
-/time set 0
-/time set 4000
-/weather clear
-/time set 0
-/summon rz_api:no_fire_cow

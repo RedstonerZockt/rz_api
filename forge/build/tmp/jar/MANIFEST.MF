@@ -1,9 +1,0 @@
-Manifest-Version: 1.0
-Specification-Title: RZ API
-Specification-Vendor: Redstoner_zockt
-Specification-Version: 1.0.0
-Implementation-Title: forge
-Implementation-Version: 1.0.0
-Implementation-Vendor: Redstoner_zockt
-Built-On-Minecraft: 1.21.1
-

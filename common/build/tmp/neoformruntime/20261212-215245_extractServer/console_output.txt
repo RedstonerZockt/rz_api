@@ -1,7 +1,0 @@
-Task: BUNDLER_EXTRACT
-Input:   C:\Users\Dell\.gradle\caches\neoformruntime\artifacts\minecraft_1.21_server.jar
-Output:  C:\Users\Dell\Desktop\I\minecraft\mods\multi-loader\rz_api\common\build\tmp\neoformruntime\20261212-215245_extractServer\.\output.jar
-All:     false
-JarOnly: true
-Libs:    false
-Extracted: versions/1.21/server-1.21.jar
