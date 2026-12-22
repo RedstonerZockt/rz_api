@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "de/redstoner_zockt/rz_api/common/mixin/MinecraftMixin": {
+      "<init>": "Lnet/minecraft/class_310;<init>(Lnet/minecraft/class_542;)V",
+      "close": "Lnet/minecraft/class_310;close()V"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "de/redstoner_zockt/rz_api/common/mixin/MinecraftMixin": {
+        "<init>": "Lnet/minecraft/class_310;<init>(Lnet/minecraft/class_542;)V",
+        "close": "Lnet/minecraft/class_310;close()V"
+      }
+    }
+  }
+}

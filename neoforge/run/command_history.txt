@@ -1,0 +1,15 @@
+/give Dev rz_api:test
+/give Dev rz_api:test_block
+/summon rz_api:custom_cow
+/time set 0
+/summon rz_api:custom_cow
+/effect give Dev minecraft:night_vision
+/effect give Dev minecraft:night_vision infinite
+/effect clear
+/time set 0
+/kill @e[type=!minecraft:player]
+/summon rz_api:custom_cow
+/summon rz_api:no_fire_cow
+/give Dev rz_api:test_block
+/time set 0
+/give Dev rz_api:test_block

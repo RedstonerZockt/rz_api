@@ -1,0 +1,14 @@
+{
+  "mappings": {
+    "de/redstoner_zockt/rz_api/common/mixin/MinecraftMixin": {
+      "close": "Lnet/minecraft/client/Minecraft;close()V"
+    }
+  },
+  "data": {
+    "searge": {
+      "de/redstoner_zockt/rz_api/common/mixin/MinecraftMixin": {
+        "close": "Lnet/minecraft/client/Minecraft;close()V"
+      }
+    }
+  }
+}

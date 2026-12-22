@@ -1,0 +1,7 @@
+Java Launcher: C:\Users\Dell\.jdks\ms-21.0.11\bin\java.exe
+Arguments: '--inJar, C:\Users\Dell\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.21.1-52.1.20\forge-1.21.1-52.1.20-injected.jar, --outJar, C:\Users\Dell\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.21.1-52.1.20_mapped_official_1.21.1\forge-1.21.1-52.1.20_mapped_official_1.21.1.jar, --logFile, accesstransform.log, --atFile, C:\Users\Dell\Desktop\I\minecraft\mods\multi-loader\rz_api\forge\build\_atJar_4\parent_at.cfg'
+Classpath:
+ - C:\Users\Dell\.gradle\caches\forge_gradle\maven_downloader\net\minecraftforge\accesstransformers\8.2.14\accesstransformers-8.2.14-fatjar.jar
+Working directory: C:\Users\Dell\Desktop\I\minecraft\mods\multi-loader\rz_api\forge\build\_atJar_4
+Main class: net.minecraftforge.accesstransformer.TransformerProcessor
+====================================

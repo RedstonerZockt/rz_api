@@ -1,0 +1,13 @@
+de.redstoner_zockt.rz_api
+de.redstoner_zockt.rz_api.common
+de.redstoner_zockt.rz_api.common.block
+de.redstoner_zockt.rz_api.common.creative_mode_tab
+de.redstoner_zockt.rz_api.common.event
+de.redstoner_zockt.rz_api.common.event.custom
+de.redstoner_zockt.rz_api.common.item
+de.redstoner_zockt.rz_api.common.mixin
+de.redstoner_zockt.rz_api.common.register
+de.redstoner_zockt.rz_api.common.sound
+de.redstoner_zockt.rz_api.common.util
+de.redstoner_zockt.rz_api.neo_forge
+de.redstoner_zockt.rz_api.platform

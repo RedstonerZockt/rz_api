@@ -1,0 +1,7 @@
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+tasks.withType(Javadoc) {
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
