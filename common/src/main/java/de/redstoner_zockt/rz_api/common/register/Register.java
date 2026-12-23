@@ -164,14 +164,14 @@ public class Register<T> {
             super(modId, Registries.ENTITY_TYPE);
         }
 
-        public <T extends Entity> IdentifiableSupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory, MobCategory category,
+        public <T extends Entity> RegisteredEntity<T> register(String id, EntityType.EntityFactory<T> factory, MobCategory category,
                                                                                UnaryOperator<EntityType.Builder<T>> builder, EntityRegisterContext<T> context) {
             Supplier<EntityType<T>> entityType = () -> builder.apply(EntityType.Builder.of(factory, category)).build(id);
             contextMap.put(ResourceLocation.fromNamespaceAndPath(modId, id), context);
-            return register(id, entityType);
+            return new RegisteredEntity<>(register(id, entityType));
         }
 
-        public <T extends Entity> IdentifiableSupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory, MobCategory category, EntityRegisterContext<T> context) {
+        public <T extends Entity> RegisteredEntity<T> register(String id, EntityType.EntityFactory<T> factory, MobCategory category, EntityRegisterContext<T> context) {
             return register(id, factory, category, UnaryOperator.identity(), context);
         }
 
