@@ -118,11 +118,10 @@ public class Register<T> {
         }
 
         public <T extends Block> RegisteredBlock<T> register(String id, Supplier<T> block, Item.Properties itemProperties) {
-            Entry<T> entry = Entry.create(modId, id, block);
-            add(entry);
+            IdentifiableSupplier<T> blockSupplier = super.register(id, block);
             Item.Properties itemPropertiesNonNull = itemProperties == null ? new Item.Properties() : itemProperties;
-            Supplier<BlockItem> itemEntry =  items.register(id, () -> new BlockItem(entry.get(), itemPropertiesNonNull));
-            return new RegisteredBlock<>(entry, itemEntry);
+            Supplier<BlockItem> item =  items.register(id, () -> new BlockItem(blockSupplier.get(), itemPropertiesNonNull));
+            return new RegisteredBlock<>(blockSupplier, item);
         }
 
         public <T extends Block> RegisteredBlock<T> register(String id, Supplier<T> block) {
