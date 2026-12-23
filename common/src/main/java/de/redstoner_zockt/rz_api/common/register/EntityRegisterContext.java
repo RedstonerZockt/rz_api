@@ -50,6 +50,10 @@ public class EntityRegisterContext<T extends Entity> {
             return this;
         }
 
+        public Builder<T> rendererAndAttributes(EntityRendererProvider<T> rendererProvider, AttributeSupplier.Builder attributeSupplierBuilder) {
+            return this.renderer(rendererProvider).attributes(attributeSupplierBuilder);
+        }
+
         public EntityRegisterContext<T> build() {
             return context;
         }
