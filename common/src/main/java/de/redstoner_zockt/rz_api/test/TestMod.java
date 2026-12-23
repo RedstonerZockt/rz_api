@@ -3,6 +3,7 @@ package de.redstoner_zockt.rz_api.test;
 import de.redstoner_zockt.rz_api.common.Constants;
 import de.redstoner_zockt.rz_api.common.mod_context.IModContext;
 import de.redstoner_zockt.rz_api.test.block.ModBlocks;
+import de.redstoner_zockt.rz_api.test.item.ModCreativeModeTabs;
 import de.redstoner_zockt.rz_api.test.item.ModItems;
 
 public class TestMod {
@@ -11,5 +12,7 @@ public class TestMod {
     public static void init(IModContext modContext) {
         ModItems.register(modContext);
         ModBlocks.register(modContext);
+
+        ModCreativeModeTabs.register(modContext);
     }
 }
