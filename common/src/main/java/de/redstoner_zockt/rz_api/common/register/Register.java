@@ -94,8 +94,8 @@ public class Register<T> {
             return new RegisteredItem<>(entry);
         }
 
-        public <T extends Item> RegisteredItem<T> register(String id, Function<Item.Properties, T> item) {
-            return register(id, SupplierUtils.fromFunction(item, Item.Properties::new));
+        public <T extends Item> RegisteredItem<T> register(String id, Function<Item.Properties, T> factory) {
+            return register(id, SupplierUtils.fromFunction(factory, Item.Properties::new));
         }
     }
 
