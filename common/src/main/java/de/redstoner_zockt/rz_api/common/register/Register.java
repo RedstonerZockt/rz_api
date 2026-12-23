@@ -79,10 +79,6 @@ public class Register<T> {
         return new Entities(modId);
     }
 
-    public static SoundEvents createSoundEvents(String modId) {
-        return new SoundEvents(modId);
-    }
-
     public static class Items extends Register<Item> {
         private Items(String modId) {
             super(modId, Registries.ITEM);
@@ -209,12 +205,6 @@ public class Register<T> {
             if (context.getRendererProvider() != null) {
                 registerEntityRenderer(modContext, entry, context.getRendererProvider());
             }
-        }
-    }
-
-    public static class SoundEvents extends Register<SoundEvent> {
-        private SoundEvents(String modId) {
-            super(modId, Registries.SOUND_EVENT);
         }
     }
 }
