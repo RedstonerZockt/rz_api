@@ -85,9 +85,7 @@ public class Register<T> {
         }
 
         public <T extends Item> RegisteredItem<T> register(String id, Supplier<T> factory) {
-            Entry<T> entry = Entry.create(modId, id, factory);
-            add(entry);
-            return new RegisteredItem<>(entry);
+            return new RegisteredItem<>(super.register(id, factory));
         }
 
         public <T extends Item> RegisteredItem<T> register(String id, Function<Item.Properties, T> factory) {

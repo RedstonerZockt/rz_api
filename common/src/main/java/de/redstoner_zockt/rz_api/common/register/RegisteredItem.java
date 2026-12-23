@@ -10,7 +10,7 @@ public class RegisteredItem<T extends Item> implements IdentifiableSupplier<T>, 
     private final ResourceLocation id;
     private final Supplier<T> item;
 
-    public RegisteredItem(Entry<T> item) {
+    public RegisteredItem(IdentifiableSupplier<T> item) {
         this.id = item.id();
         this.item = item;
     }
