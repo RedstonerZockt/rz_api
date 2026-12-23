@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -155,10 +156,11 @@ public class Register<T> {
     }
 
     public static class Entities extends Register<EntityType<?>> {
-        private Map<ResourceLocation, EntityRegisterContext<? extends Entity>> contextMap;
+        private final Map<ResourceLocation, EntityRegisterContext<? extends Entity>> contextMap;
 
         private Entities(String modId) {
             super(modId, Registries.ENTITY_TYPE);
+            this.contextMap = new HashMap<>();
         }
 
         public <T extends Entity> RegisteredEntity<T> register(String id, EntityType.EntityFactory<T> factory, MobCategory category,
